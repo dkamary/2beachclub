@@ -1,0 +1,217 @@
+// Section 04: Restaurant
+
+.section-4 {
+    header {
+        .img-container {
+            display: block;
+
+            &:nth-child(1) {
+                width: 100%;
+            }
+
+            &:nth-child(2) {
+                width: 90%;
+                margin-right: auto;
+                margin-left: 0px;
+                margin-top: -20%;
+            }
+        }
+
+        h2 {
+            margin: 48px 10px;
+
+            .elt {
+                display: block;
+
+                &:nth-child(1) {
+                    font-size: 110px;
+                }
+
+                &:nth-child(2) {
+                    font-size: 70px;
+                    margin-top: 40px;
+                }
+            }
+        }
+    }
+
+    main {
+        p {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+    }
+}
+
+@media screen and (min-width: 700px) {
+    .section-4 {
+        header {
+            .img-container {
+                &:nth-child(1) {
+                    width: 100%;
+                    height: auto;
+                }
+
+                &:nth-child(2) {
+                    width: 80%;
+                    margin-left: auto;
+                    margin-right: auto;
+                }
+            }
+
+            h2.special-heading {
+                display: block;
+                margin-top: 32px;
+                width: 80%;
+                margin-left: auto;
+                margin-right: auto;
+
+                .elt {
+                    display: inline-block;
+                    font-size: 110px;
+                    line-height: 100%;
+                }
+            }
+        }
+
+        main {
+            p {
+                width: 80%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+    }
+}
+
+@media screen and (min-width: 1200px) {
+    .section-4 {
+        padding-bottom: 64px;
+        background-color: #fff;
+
+        header {
+            .img-container {
+                width: 100%;
+            }
+        }
+
+        main {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: -190px;
+
+            .img-container, .main-text {
+                width: 50%;
+            }
+
+            .img-container {
+                &:nth-child(1) {
+                    img {
+                        width: 105%;
+                    }
+                }
+            }
+
+            .main-text {
+                padding-left: 32px;
+                align-self: flex-end;
+
+                .special-heading, p {
+                    padding-left: 0;
+                    padding-right: 0;
+                }
+
+                .special-heading, p, .btn-container {
+                    width: 90%;
+                    margin-left: auto;
+                    margin-right: auto;
+                }
+
+                .special-heading {
+                    margin-bottom: 32px;
+
+                    .elt {
+                        display: inline-block;
+                        font-size: 110px;
+                    }
+                }
+
+                p {
+                    margin-bottom: 24px;
+                    padding-right: 64px;
+
+                    &:nth-child(2) {
+                        font-weight: 600;
+                    }
+                }
+
+                .btn-container {
+                    margin-top: 64px;
+                    margin-bottom: 16px;
+                }
+            }
+        }
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .section-4 {
+        padding-bottom: 64px;
+        background-color: #fff;
+
+        header {
+            .img-container {
+                width: 100%;
+            }
+        }
+
+        main {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: -190px;
+
+            .img-container, .main-text {
+                width: 50%;
+            }
+
+            .main-text {
+                padding-left: 32px;
+                align-self: flex-end;
+
+                .special-heading, p {
+                    padding-left: 0;
+                    padding-right: 0;
+                }
+
+                .special-heading, p, .btn-container {
+                    width: 80%;
+                    margin-left: auto;
+                    margin-right: auto;
+                }
+
+                .special-heading {
+                    margin-bottom: 32px;
+
+                    .elt {
+                        display: inline-block;
+                        font-size: 110px;
+                    }
+                }
+
+                p {
+                    margin-bottom: 24px;
+                    padding-right: 64px;
+
+                    &:nth-child(2) {
+                        font-weight: 600;
+                    }
+                }
+
+                .btn-container {
+                    margin-top: 64px;
+                    margin-bottom: 16px;
+                }
+            }
+        }
+    }
+}
