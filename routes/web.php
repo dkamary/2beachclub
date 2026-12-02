@@ -54,6 +54,9 @@ Route::prefix('restaurant')->group(function () {
     Route::get('/menu-tropical-winter', [MenuController::class, 'tropical'])->name('menu_tropical_winter');
     Route::get('/menu-coffee', [MenuController::class, 'coffee'])->name('menu_coffee');
     Route::get('/menu-wine', [MenuController::class, 'wine'])->name('menu_wine');
+    Route::get('/menu-christmas-buffet', [MenuController::class, 'christmas_buffet'])->name('menu_christmas_buffet');
+    Route::get('/menu-festive-brunch', [MenuController::class, 'festive_brunch'])->name('menu_festive_brunch');
+    Route::get('/menu-new-years-eve-gala', [MenuController::class, 'new_years_eve_gala'])->name('menu_new_years_eve_gala');
 
 });
 

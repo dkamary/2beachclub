@@ -12,6 +12,9 @@ return [
     'whatsapp' => 'https://wa.me/23058004713',
     'whatsapp-channel' => 'https://whatsapp.com/channel/0029VaDhFGQ4dTnLrv1vl83l',
     'menu' => [
+        'christmas-buffet' => 'downloads/2026/12/2beach-club-christmas-buffet-menu.pdf',
+        'festive-brunch' => 'downloads/2026/12/2beach-club-festive-brunch-menu.pdf',
+        'new-years-eve-gala' => 'downloads/2026/12/2beach-club-new-years-eve-gala-menu.pdf',
         'kids-menu' => 'downloads/2026-10-05-kids-menu.pdf',
         'all-day-en' => 'downloads/2026-10-07_Food-Menu_MQ.pdf',
         'all-day-fr' => 'downloads/2026-10-07_Food-Menu_MQ.pdf',

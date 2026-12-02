@@ -330,4 +330,55 @@ class MenuController extends Controller
         }
     }
 
+    public function christmas_buffet(){
+        $filepath = public_path(config('2beachclub.menu.christmas-buffet'));
+
+        if (file_exists($filepath)) {
+            TrackingManager::download(route('menu_christmas_buffet'));
+
+            // return response()->download($filepath);
+            return Response::file($filepath, [
+                'Content-Type' => mime_content_type($filepath),
+                'Content-Disposition' => 'inline; filename="' . basename($filepath) . '"',
+            ]);
+        } else {
+
+            return response(sprintf('File `%s` not found', $filepath), 404);
+        }
+    }
+
+    public function festive_brunch(){
+        $filepath = public_path(config('2beachclub.menu.festive-brunch'));
+
+        if (file_exists($filepath)) {
+            TrackingManager::download(route('menu_festive_brunch'));
+
+            // return response()->download($filepath);
+            return Response::file($filepath, [
+                'Content-Type' => mime_content_type($filepath),
+                'Content-Disposition' => 'inline; filename="' . basename($filepath) . '"',
+            ]);
+        } else {
+
+            return response(sprintf('File `%s` not found', $filepath), 404);
+        }
+    }
+
+    public function new_years_eve_gala(){
+        $filepath = public_path(config('2beachclub.menu.new-years-eve-gala'));
+
+        if (file_exists($filepath)) {
+            TrackingManager::download(route('menu_new_years_eve_gala'));
+
+            // return response()->download($filepath);
+            return Response::file($filepath, [
+                'Content-Type' => mime_content_type($filepath),
+                'Content-Disposition' => 'inline; filename="' . basename($filepath) . '"',
+            ]);
+        } else {
+
+            return response(sprintf('File `%s` not found', $filepath), 404);
+        }
+    }
+
 }
