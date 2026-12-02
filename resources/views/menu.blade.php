@@ -43,6 +43,45 @@
 
                 <div class="row my-4 g-3">
 
+                    {{-- Christmas Buffet --}}
+                    <div class="col-12 col-sm-6 col-lg-4 mx-auto my-4">
+                        <a target="_blank" href="{{ route('menu_christmas_buffet') }}" class="text-decoration-none new-menu">
+
+                            <img data-src="{{ asset('v2/img/menu/2beach-club-christmas-buffet-menu.webp') }}"
+                                src="{{ asset('v2/img/menu/2beach-club-christmas-buffet-menu-preview.webp') }}" alt=""
+                                class="img-fluid lazy-load-image w-100">
+                            <div class="title-container opacity-0">
+                                <h2 class="special-heading fs-3 fw-bold text-center">Christmas Buffet</h2>
+                            </div>
+                        </a>
+                    </div>
+
+                    {{-- Festive Brunch --}}
+                    <div class="col-12 col-sm-6 col-lg-4 mx-auto my-4">
+                        <a target="_blank" href="{{ route('menu_festive_brunch') }}" class="text-decoration-none new-menu">
+
+                            <img data-src="{{ asset('v2/img/menu/2beach-club-festive-brunch-menu.webp') }}"
+                                src="{{ asset('v2/img/menu/2beach-club-festive-brunch-menu-preview.webp') }}" alt=""
+                                class="img-fluid lazy-load-image w-100">
+                            <div class="title-container opacity-0">
+                                <h2 class="special-heading fs-3 fw-bold text-center">Festive Brunch</h2>
+                            </div>
+                        </a>
+                    </div>
+
+                    {{-- New Year’s Eve Gala --}}
+                    <div class="col-12 col-sm-6 col-lg-4 mx-auto my-4">
+                        <a target="_blank" href="{{ route('menu_new_years_eve_gala') }}" class="text-decoration-none new-menu">
+
+                            <img data-src="{{ asset('v2/img/menu/2beach-club-new-years-eve-gala-menu.webp') }}"
+                                src="{{ asset('v2/img/menu/2beach-club-new-years-eve-gala-menu-preview.webp') }}" alt=""
+                                class="img-fluid lazy-load-image w-100">
+                            <div class="title-container opacity-0">
+                                <h2 class="special-heading fs-3 fw-bold text-center">New Year’s Eve Gala</h2>
+                            </div>
+                        </a>
+                    </div>
+
                     {{-- All-day feat --}}
                     <div class="col-12 col-sm-6 col-lg-4 mx-auto my-4">
                         <a target="_blank" href="{{ route('menu_all_day_en') }}" class="text-decoration-none new-menu">
