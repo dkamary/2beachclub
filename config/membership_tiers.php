@@ -66,8 +66,8 @@ return [
             ],
             'facts' => [
                 'Duration'     => 'Permanent',
-                'Entrance fee' => 'USD 18,000',
-                'Annual fee'   => 'USD 400',
+                'Entrance fee' => 'USD 20,700',
+                'Annual fee'   => 'USD 460',
                 'Members'      => '5',
             ],
             'benefits' => [
@@ -102,7 +102,7 @@ return [
             'facts' => [
                 'Duration'     => 'Annual',
                 'Entrance fee' => 'None',
-                'Annual fee'   => 'USD 2,000',
+                'Annual fee'   => 'USD 2,300',
                 'Members'      => '5',
             ],
             'benefits' => [
@@ -137,7 +137,7 @@ return [
             'facts' => [
                 'Duration'     => 'Annual',
                 'Entrance fee' => 'None',
-                'Annual fee'   => 'USD 1,000',
+                'Annual fee'   => 'USD 1,150',
                 'Members'      => '5',
             ],
             'benefits' => [
@@ -172,7 +172,7 @@ return [
             'facts' => [
                 'Duration'     => 'Annual',
                 'Entrance fee' => 'None',
-                'Annual fee'   => 'USD 400',
+                'Annual fee'   => 'USD 460',
                 'Members'      => '4',
             ],
             'benefits' => [

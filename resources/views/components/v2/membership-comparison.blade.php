@@ -1,6 +1,5 @@
 {{-- Membership Comparison
-     New presentation of the membership table (same content as x-v2.membership-desktop,
-     minus the Concierge service row, no longer offered).
+     Membership table; all values come from config/membership_tiers.php.
      Values: 'yes' | 'no' | '-' | 'N/A' | any text (conditions, numbers, amounts).
 --}}
 
@@ -15,24 +14,31 @@
         ['label' => "2Futures Holiday's tenants", 'sub' => null, 'tier' => 'holiday-tenants'],
     ];
 
-    $groups = [
-        'Membership' => [
-            ['Duration of membership', ['Permanent', 'Annual', 'Annual', 'Annual', '']],
-            ['Entrance Fee (USD)', ['18 000', '-', '-', '-', '-']],
-            ['Annual Fee (USD)', ['400', '2 000', '1 000', '400', '-']],
-            ['Number of members', ['5', '5', '5', '4', '-']],
-        ],
-        'Benefits' => [
-            ['Restaurant', ['yes', 'yes', 'yes', 'yes', 'yes']],
-            ['Rooftop bar', ['yes', 'yes', 'yes', 'yes', 'yes']],
-            ['Pool', ['yes', 'yes', 'yes', 'yes', 'yes']],
-            ['Towel service<br>Locker room<br>Beach sunbeds', ['yes', 'yes', 'yes', 'Subject to minimum consumption of USD 25 per person', 'Subject to minimum consumption of USD 35 per person']],
-            ['Shuttle service: between 2Beach Club and 2Futures’ residences, from Bain Boeuf to Trou aux Biches only', ['yes', 'yes', 'no', 'no', 'yes']],
-            ['Guest passes', ['5', '5', '5', '2', 'no']],
-            ['Access to tenants (if rented through 2Futures Holidays)', ['yes', 'yes', 'no', 'no', 'N/A']],
-            ['Discount on food and beverages', ['15%', '15%', '10%', '5%', 'no']],
-        ],
+    $facts = [
+        'Duration' => 'Duration of membership',
+        'Entrance fee' => 'Entrance Fee (USD)',
+        'Annual fee' => 'Annual Fee (USD)',
+        'Members' => 'Number of members',
     ];
+
+    $groups = ['Membership' => [], 'Benefits' => []];
+
+    foreach ($facts as $key => $label) {
+        $groups['Membership'][] = [$label, array_map(function ($column) use ($tierConfig, $key) {
+            $value = $tierConfig[$column['tier']]['facts'][$key] ?? 'None';
+
+            return $value === 'None' ? '-' : preg_replace('/^USD\s+/', '', $value);
+        }, $columns)];
+    }
+
+    foreach (config('membership_tiers.benefits', []) as $key => $label) {
+        $groups['Benefits'][] = [$label, array_map(function ($column) use ($tierConfig, $key) {
+            // [status, detail]: the detail, when present, replaces the icon
+            $benefit = $tierConfig[$column['tier']]['benefits'][$key] ?? ['N/A'];
+
+            return $benefit[1] ?? $benefit[0];
+        }, $columns)];
+    }
 @endphp
 
 <div {{ $attributes->merge(['class' => 'mcomp']) }} id="membership-details">
@@ -74,7 +80,7 @@
                     </tr>
                     @foreach ($rows as [$label, $values])
                         <tr>
-                            <th scope="row" class="mcomp__label">{!! $label !!}</th>
+                            <th scope="row" class="mcomp__label">{{ $label }}</th>
                             @foreach ($values as $i => $value)
                                 <td @class(['mcomp__cell', 'is-muted' => !($tierConfig[$columns[$i]['tier']]['enabled'] ?? false)])>
                                     @if ($value === 'yes')
