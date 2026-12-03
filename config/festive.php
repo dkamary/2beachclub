@@ -36,7 +36,9 @@ return [
         'h1' => 'Christmas Dinner & Brunch by the Sea',
         'link_label' => 'Christmas dinner and brunch',
         'intro' => 'Christmas Eve under the candles, Christmas Day by the lagoon. Choose your table at 2Beach Club, Pereybere.',
-        'hero' => $img . 'christmas-eve-dinner-hero.webp',
+        'hero' => $img . 'christmas-eve-beach-hero.webp',
+        'hero_mobile' => $img . 'christmas-eve-beach-hero-mobile.webp',
+        'hero_position' => '60%', // vertical framing on large screens
         'other' => ['page' => 'new-year', 'question' => 'Staying for New Year?'],
         'events' => [
             [
@@ -72,7 +74,9 @@ return [
         'h1' => 'New Year’s Dinner & Brunch by the Sea',
         'link_label' => 'New Year’s dinner and brunch',
         'intro' => 'See the year out with dinner and dancing, then start the new one with brunch overlooking the lagoon.',
-        'hero' => $img . 'new-years-eve-dinner-hero.webp',
+        'hero' => $img . 'new-years-eve-beach-hero.webp',
+        'hero_mobile' => $img . 'new-years-eve-beach-hero-mobile.webp',
+        'hero_position' => '22%', // keeps the fireworks below the logo
         'other' => ['page' => 'christmas', 'question' => 'Joining us for Christmas too?'],
         'events' => [
             [

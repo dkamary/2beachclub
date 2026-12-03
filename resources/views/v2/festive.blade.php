@@ -66,8 +66,13 @@
     @foreach ($schema as $event)
         <script type="application/ld+json">{!! json_encode($event, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
     @endforeach
+    <link rel="preload" as="image" href="{{ asset($page['hero_mobile']) }}" media="(max-width: 767.98px)" fetchpriority="high">
+    <link rel="preload" as="image" href="{{ asset($page['hero']) }}" media="(min-width: 768px)" fetchpriority="high">
     <style id="festive-styles">
-        .festive-page .hero-section.hero-section-2 { height: 270px; background-position: center 45%; }
+        @media (max-width: 767.98px) {
+            .festive-page .hero-section.hero-section-2 { background-image: url({{ asset($page['hero_mobile']) }}) !important; }
+        }
+        .festive-page .hero-section.hero-section-2 { height: 270px; background-position: center; }
         .festive-page .hero-section.hero-section-2::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(0, 0, 0, .6)); }
         .festive-page .hero-section.hero-section-2 h1 { left: 0; right: 0; bottom: 18px; margin: 0; padding: 0 16px; transform: none; font-size: 32px; font-weight: 400; line-height: 1.1; text-wrap: balance; }
         .festive-page .header-nav.header-nav-2 { padding-bottom: 8px; }
@@ -91,7 +96,7 @@
         .festive-other { padding: 28px 16px; background: #eef5f4; text-align: center; line-height: 1.6; }
 
         @media (min-width: 768px) {
-            .festive-page .hero-section.hero-section-2 { height: 56vh; min-height: 380px; background-position: center top; }
+            .festive-page .hero-section.hero-section-2 { height: 60vh; min-height: 380px; background-position: center {{ $page['hero_position'] }}; }
             .festive-page .hero-section.hero-section-2 h1 { bottom: 28px; font-size: 48px; }
             .festive-page .festive-intro { margin: 28px auto; font-size: 18px; }
             .festive-card { padding: 24px; }
