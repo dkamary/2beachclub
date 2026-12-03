@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use Carbon\Carbon;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
 
@@ -45,6 +46,52 @@ class FestivePagesTest extends TestCase
             $this->assertSame($event['date'], $query['date']);
             $this->assertNotEmpty($query['event_id']);
         }
+    }
+
+    /** @dataProvider pages */
+    public function testJsonLdMatchesThePage(string $slug)
+    {
+        Carbon::setTestNow('2026-12-03 12:00:00');
+        $path = '/' . $slug . '-dinner-brunch';
+        $schema = $this->jsonLd($this->get($path . '?utm_source=meta')->getContent());
+        $events = config("festive.$slug.events");
+
+        $this->assertCount(count($events), $schema);
+
+        foreach ($events as $i => $event) {
+            $this->assertSame('Event', $schema[$i]['@type']);
+            $this->assertSame($event['name'], $schema[$i]['name']);
+            $this->assertSame("{$event['date']}T{$event['start']}:00+04:00", $schema[$i]['startDate']);
+            $this->assertSame("https://2beachclub.mu$path#{$event['key']}", $schema[$i]['url']);
+
+            foreach ($schema[$i]['offers'] as $j => $offer) {
+                $this->assertStringContainsString('Rs ' . number_format($offer['price']) . ' ', $event['prices'][$j]);
+                $this->assertSame($event['url'], $offer['url']);
+            }
+        }
+    }
+
+    public function testPastEventsAreLeftOutOfJsonLd()
+    {
+        Carbon::setTestNow('2026-12-25 12:00:00');
+        $schema = $this->jsonLd($this->get('/christmas-dinner-brunch')->getContent());
+
+        $this->assertSame(['Christmas Day Brunch'], array_column($schema, 'name'));
+    }
+
+    protected function tearDown(): void
+    {
+        Carbon::setTestNow();
+        parent::tearDown();
+    }
+
+    private function jsonLd(string $html): array
+    {
+        preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $matches);
+
+        return array_map(function ($json) {
+            return json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+        }, $matches[1]);
     }
 
     /** In-app browsers (Facebook, Instagram) must not exceed the tracking columns. */

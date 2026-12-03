@@ -4,6 +4,7 @@ namespace App\Http\Controllers\V2;
 
 use App\Http\Controllers\Controller;
 use App\Managers\TrackingManager;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -35,6 +36,63 @@ class FestiveController extends Controller
         return view('v2/festive', [
             'page' => $page,
             'other' => config('festive.' . $page['other']['page']),
+            'schema' => $this->schema($page),
         ]);
+    }
+
+    /** schema.org Event data. Events whose date has passed are left out. */
+    private function schema(array $page): array
+    {
+        $canonical = config('meta.page.' . $page['route'] . '.canonical');
+        $today = Carbon::now('Indian/Mauritius')->toDateString();
+        $schema = [];
+
+        foreach ($page['events'] as $event) {
+            if ($event['date'] < $today) {
+                continue;
+            }
+
+            $offers = [];
+            foreach ($event['offers'] as $name => $price) {
+                $offers[] = [
+                    '@type' => 'Offer',
+                    'name' => $name,
+                    'price' => $price,
+                    'priceCurrency' => 'MUR',
+                    'url' => $event['url'],
+                ];
+            }
+
+            $schema[] = array_filter([
+                '@context' => 'https://schema.org',
+                '@type' => 'Event',
+                'name' => $event['name'],
+                'description' => $event['text'],
+                'startDate' => $event['date'] . 'T' . $event['start'] . ':00+04:00',
+                'endDate' => isset($event['end']) ? $event['date'] . 'T' . $event['end'] . ':00+04:00' : null,
+                'eventStatus' => 'https://schema.org/EventScheduled',
+                'eventAttendanceMode' => 'https://schema.org/OfflineEventAttendanceMode',
+                'url' => $canonical . '#' . $event['key'],
+                'image' => [asset($event['image']), asset($event['image_wide'])],
+                'location' => [
+                    '@type' => 'Place',
+                    'name' => '2Beach Club',
+                    'address' => [
+                        '@type' => 'PostalAddress',
+                        'streetAddress' => "Impasse, Pointe D'azur",
+                        'addressLocality' => 'Pereybere',
+                        'addressCountry' => 'MU',
+                    ],
+                ],
+                'organizer' => [
+                    '@type' => 'Organization',
+                    'name' => '2Beach Club',
+                    'url' => 'https://2beachclub.mu',
+                ],
+                'offers' => $offers,
+            ]);
+        }
+
+        return $schema;
     }
 }

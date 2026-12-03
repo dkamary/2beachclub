@@ -31,7 +31,7 @@
 
             {{-- Details --}}
             @foreach ($page['events'] as $event)
-                <section class="festive-event">
+                <section class="festive-event" id="{{ $event['key'] }}">
                     <picture>
                         <source media="(min-width: 768px)" srcset="{{ asset($event['image_wide']) }}">
                         <img src="{{ asset($event['image']) }}" alt="{{ $event['alt'] }}" loading="lazy">
@@ -63,6 +63,9 @@
 @endsection
 
 @push('head')
+    @foreach ($schema as $event)
+        <script type="application/ld+json">{!! json_encode($event, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+    @endforeach
     <style id="festive-styles">
         .festive-page .hero-section.hero-section-2 { height: 270px; background-position: center 45%; }
         .festive-page .hero-section.hero-section-2::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(0, 0, 0, .6)); }

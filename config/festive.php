@@ -6,7 +6,9 @@
 |--------------------------------------------------------------------------
 |
 | Page URLs are evergreen (no year). Each season, update here: `date`, `url`
-| (Eat App), times, prices and highlights. Menus are PDF routes whose files
+| (Eat App), times, prices and highlights. `start`, `end` (24h, Mauritius
+| time) and `offers` (Rs) feed the JSON-LD: keep them in line with `time` and
+| `prices`. Menus are PDF routes whose files
 | are set in config/2beachclub.php. SEO texts are in config/meta.php.
 |
 | `color` is the accent of the matching ad, used on the date only.
@@ -19,6 +21,9 @@ $brunch = [
     'color' => '#2f6b52',
     'time' => '11 am – 4 pm',
     'prices' => ['Rs 3,300 per adult', 'Rs 1,500 per child'],
+    'start' => '11:00',
+    'end' => '16:00',
+    'offers' => ['Adult' => 3300, 'Child' => 1500],
     'menu' => 'menu_festive_brunch',
     'image' => $img . 'festive-brunch.webp',
     'image_wide' => $img . 'festive-brunch-wide.webp',
@@ -42,6 +47,8 @@ return [
                 'color' => '#7a1f33',
                 'time' => '6 pm cocktail · 7 pm buffet',
                 'prices' => ['Rs 6,100 per person'],
+                'start' => '18:00',
+                'offers' => ['Per person' => 6100],
                 'menu' => 'menu_christmas_buffet',
                 'image' => $img . 'christmas-eve-dinner.webp',
                 'image_wide' => $img . 'christmas-eve-dinner-wide.webp',
@@ -76,6 +83,8 @@ return [
                 'color' => '#1c2f5c',
                 'time' => '6.30 pm cocktail · 7.30 pm buffet',
                 'prices' => ['Rs 7,000 per person'],
+                'start' => '18:30',
+                'offers' => ['Per person' => 7000],
                 'menu' => 'menu_new_years_eve_gala',
                 'image' => $img . 'new-years-eve-dinner.webp',
                 'image_wide' => $img . 'new-years-eve-dinner-wide.webp',
