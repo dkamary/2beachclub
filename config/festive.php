@@ -1,0 +1,96 @@
+<?php
+
+/*
+|--------------------------------------------------------------------------
+| Festive landing pages
+|--------------------------------------------------------------------------
+|
+| Page URLs are evergreen (no year). Each season, update here: `date`, `url`
+| (Eat App), times, prices and highlights. Menus are PDF routes whose files
+| are set in config/2beachclub.php. SEO texts are in config/meta.php.
+|
+| `color` is the accent of the matching ad, used on the date only.
+|
+*/
+
+$img = 'v2/img/festive/2beach-club-';
+
+$brunch = [
+    'color' => '#2f6b52',
+    'time' => '11 am – 4 pm',
+    'prices' => ['Rs 3,300 per adult', 'Rs 1,500 per child'],
+    'menu' => 'menu_festive_brunch',
+    'image' => $img . 'festive-brunch.webp',
+    'image_wide' => $img . 'festive-brunch-wide.webp',
+    'alt' => 'Fresh oysters on ice overlooking a turquoise lagoon',
+];
+
+return [
+    'christmas' => [
+        'route' => 'christmas_dinner_brunch',
+        'h1' => 'Christmas Dinner & Brunch by the Sea',
+        'link_label' => 'Christmas dinner and brunch',
+        'intro' => 'Christmas Eve under the candles, Christmas Day by the lagoon. Choose your table at 2Beach Club, Pereybere.',
+        'hero' => $img . 'christmas-eve-dinner-hero.webp',
+        'other' => ['page' => 'new-year', 'question' => 'Staying for New Year?'],
+        'events' => [
+            [
+                'key' => 'christmas_eve_dinner',
+                'date' => '2026-12-24',
+                'name' => 'Christmas Eve Dinner',
+                'url' => 'https://eatapp.co/reserve/2beachclub?date=2026-12-24&event=Christmas+Eve+Magic+at+2Beach+Club&event_id=b519e916-5e05-4c44-897d-af7ef383a82c',
+                'color' => '#7a1f33',
+                'time' => '6 pm cocktail · 7 pm buffet',
+                'prices' => ['Rs 6,100 per person'],
+                'menu' => 'menu_christmas_buffet',
+                'image' => $img . 'christmas-eve-dinner.webp',
+                'image_wide' => $img . 'christmas-eve-dinner-wide.webp',
+                'alt' => 'Candlelit table on the beach at sunset',
+                'text' => 'An evening of festive flavours, exceptional seafood and timeless Christmas favourites, shared by the sea.',
+                'highlights' => ['Oysters and sea urchins', 'Live station: locally spiced crab', 'Roast turkey with cranberry sauce', 'Traditional Christmas yule log'],
+            ],
+            array_merge($brunch, [
+                'key' => 'christmas_day_brunch',
+                'date' => '2026-12-25',
+                'name' => 'Christmas Day Brunch',
+                'url' => 'https://eatapp.co/reserve/2beachclub?date=2026-12-25&event=A+Very+Coastal+Christmas+%E2%9C%A8&event_id=d18208a7-25b9-4886-a7ea-dc49bc1c74a2',
+                'text' => 'A leisurely seaside brunch with fresh seafood, seasonal favourites and sweet indulgences.',
+                'highlights' => ['Fresh oysters', 'Omelettes made to order', 'Grilled jumbo prawns', 'Christmas yule log, 25 December only'],
+            ]),
+        ],
+    ],
+
+    'new-year' => [
+        'route' => 'new_year_dinner_brunch',
+        'h1' => 'New Year’s Dinner & Brunch by the Sea',
+        'link_label' => 'New Year’s dinner and brunch',
+        'intro' => 'See the year out with dinner and dancing, then start the new one with brunch overlooking the lagoon.',
+        'hero' => $img . 'new-years-eve-dinner-hero.webp',
+        'other' => ['page' => 'christmas', 'question' => 'Joining us for Christmas too?'],
+        'events' => [
+            [
+                'key' => 'new_years_eve_dinner',
+                'date' => '2026-12-31',
+                'name' => 'New Year’s Eve Dinner',
+                'url' => 'https://eatapp.co/reserve/2beachclub?date=2026-12-31&event=New+Year%E2%80%99s+Eve+Dinner+at+2Beach+Club&event_id=0e55bb92-95e7-49cc-8bde-00238eff8c6c',
+                'color' => '#1c2f5c',
+                'time' => '6.30 pm cocktail · 7.30 pm buffet',
+                'prices' => ['Rs 7,000 per person'],
+                'menu' => 'menu_new_years_eve_gala',
+                'image' => $img . 'new-years-eve-dinner.webp',
+                'image_wide' => $img . 'new-years-eve-dinner-wide.webp',
+                'alt' => 'Two glasses of sparkling wine and fireworks over the sea',
+                'text' => 'Welcome the New Year with refined flavours, festive moments and good company by the sea.',
+                'highlights' => ['Lobster bisque', 'Live station: Creole-style giant prawns', 'Fresh oysters and sea urchins', 'DJ from 10 pm'],
+            ],
+            array_merge($brunch, [
+                'key' => 'new_years_day_brunch',
+                'date' => '2027-01-01',
+                'name' => 'New Year’s Day Brunch',
+                'url' => 'https://eatapp.co/reserve/2beachclub?date=2027-01-01&event=The+first+brunch+of+the+year%2C+overlooking+the+lagoon.&event_id=e93edfc4-e690-42b1-ac33-41b076b5b726',
+                'text' => 'Ease into the new year with a leisurely brunch and your favourite people.',
+                'highlights' => ['Fresh oysters', 'Omelettes made to order', 'Pool and beach access', 'DJ from 12.30 pm'],
+            ]),
+        ],
+    ],
+];
