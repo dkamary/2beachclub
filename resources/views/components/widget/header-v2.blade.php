@@ -35,6 +35,8 @@
                 <li class="mb-3"><a href="{{ $home }}#restaurant" class="smooth-scroll">Restaurant</a></li>
                 <li class="mb-3"><a href="{{ $home }}#beach-and-pool" class="smooth-scroll">Beach & Pool</a></li>
                 <li class="mb-3"><a href="{{ $home }}#events" class="smooth-scroll">Events</a></li>
+                <li class="mb-3"><a href="{{ route('christmas_dinner_brunch') }}" class="smooth-scroll">Christmas</a></li>
+                <li class="mb-3"><a href="{{ route('new_year_dinner_brunch') }}" class="smooth-scroll">New Year</a></li>
                 <li class="mb-3"><a href="{{ $privateGatherings }}" class="smooth-scroll">Private Gatherings</a></li>
                 <li class="mb-3"><a href="{{ route('booking_tracking') }}" class="smooth-scroll">Reservation</a></li>
                 <li class="mb-3"><a href="{{ $home }}#find-us" class="smooth-scroll">Find us</a></li>

@@ -40,6 +40,11 @@
                     where your events become unforgettable moments of excellence.
                 </p>
                 <p>
+                    Celebrate the festive season with us:
+                    <a href="{{ route('christmas_dinner_brunch') }}">Christmas dinner and brunch</a> and
+                    <a href="{{ route('new_year_dinner_brunch') }}">New Year’s dinner and brunch</a>.
+                </p>
+                <p>
                     Stay connected with us! Follow us on
                     <a href="{{ config('2beachclub.facebook') }}">Facebook</a>, <a href="{{ config('2beachclub.instagram') }}">Instagram</a>,
                     join our <a href="{{ config('2beachclub.whatsapp-channel') }}">WhatsApp community</a>, or subscribe to our
