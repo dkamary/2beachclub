@@ -45,6 +45,20 @@ return [
             'description' => '2Futures Holidays tenants enjoy 2Beach Club restaurant, rooftop bar, pool and shuttle during their stay in Mauritius.',
             'preview' => 'v2/img/2beach-club-lifestyle.webp',
         ],
+        'christmas_dinner_brunch' => [
+            'title' => 'Christmas Dinner & Brunch in Mauritius | 2Beach Club',
+            'url' => 'https://2beachclub.mu/christmas-dinner-brunch',
+            'canonical' => 'https://2beachclub.mu/christmas-dinner-brunch',
+            'description' => 'Christmas Eve dinner and Christmas Day brunch by the sea at 2Beach Club, Pereybere, Mauritius. See the menus and prices and reserve your table.',
+            'preview' => 'v2/img/festive/2beach-club-christmas-dinner-brunch-og.jpg',
+        ],
+        'new_year_dinner_brunch' => [
+            'title' => 'New Year’s Dinner & Brunch in Mauritius | 2Beach Club',
+            'url' => 'https://2beachclub.mu/new-year-dinner-brunch',
+            'canonical' => 'https://2beachclub.mu/new-year-dinner-brunch',
+            'description' => 'New Year’s Eve dinner and New Year’s Day brunch by the sea at 2Beach Club, Pereybere, Mauritius. See the menus and prices and reserve your table.',
+            'preview' => 'v2/img/festive/2beach-club-new-year-dinner-brunch-og.jpg',
+        ],
         'events' => [
             'title' => 'Events - 2Beach Club by 2Futures Mauritius',
             'url' => 'https://2beachclub.mu/events',

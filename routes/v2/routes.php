@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\V2\DefaultController;
+use App\Http\Controllers\V2\FestiveController;
 use App\Http\Controllers\V2\MembershipController;
 use Illuminate\Support\Facades\Route;
 
@@ -15,6 +16,10 @@ Route::prefix('/become-member')->group(function () {
     Route::get('/silver', [MembershipController::class, 'silver'])->name('membership_silver');
     Route::get('/holiday-tenants', [MembershipController::class, 'holiday_tenants'])->name('membership_holiday_tenants');
 });
+
+// Festive landing pages (evergreen URLs)
+Route::get('/christmas-dinner-brunch', [FestiveController::class, 'christmas'])->name('christmas_dinner_brunch');
+Route::get('/new-year-dinner-brunch', [FestiveController::class, 'new_year'])->name('new_year_dinner_brunch');
 
 Route::prefix('/events')->group(function () {
 
