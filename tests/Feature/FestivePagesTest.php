@@ -88,6 +88,19 @@ class FestivePagesTest extends TestCase
         $response->assertSee('href="' . route('menu_festive_brunch') . '"', false);
     }
 
+    public function testHomeLinksToTheThreeFestivePages()
+    {
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+        $response->assertSee('id="festive-season"', false);
+        $this->assertSame(3, substr_count($response->getContent(), 'class="festive-card-link"'));
+
+        foreach (['christmas_dinner_brunch', 'new_year_dinner_brunch', 'festive_brunch'] as $route) {
+            $response->assertSee('href="' . route($route) . '" class="festive-card-link"', false);
+        }
+    }
+
     public function testPastEventsAreLeftOutOfJsonLd()
     {
         Carbon::setTestNow('2026-12-25 12:00:00');
