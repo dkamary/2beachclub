@@ -15,6 +15,7 @@ class FestivePagesTest extends TestCase
         return [
             ['christmas', '/christmas-dinner-brunch'],
             ['new-year', '/new-year-dinner-brunch'],
+            ['brunch', '/festivebrunch'],
         ];
     }
 
@@ -49,10 +50,9 @@ class FestivePagesTest extends TestCase
     }
 
     /** @dataProvider pages */
-    public function testJsonLdMatchesThePage(string $slug)
+    public function testJsonLdMatchesThePage(string $slug, string $path)
     {
         Carbon::setTestNow('2026-12-03 12:00:00');
-        $path = '/' . $slug . '-dinner-brunch';
         $schema = $this->jsonLd($this->get($path . '?utm_source=meta')->getContent());
         $events = config("festive.$slug.events");
 
@@ -69,6 +69,23 @@ class FestivePagesTest extends TestCase
                 $this->assertSame($event['url'], $offer['url']);
             }
         }
+    }
+
+    /** The brunch page groups the brunches of the Christmas and New Year pages. */
+    public function testBrunchPageGroupsBothBrunches()
+    {
+        $this->assertSame(config('festive.christmas.events.1'), config('festive.brunch.events.0'));
+        $this->assertSame(config('festive.new-year.events.1'), config('festive.brunch.events.1'));
+
+        $response = $this->get('/festivebrunch');
+        $html = $response->getContent();
+
+        $this->assertSame(1, substr_count($html, 'class="festive-event"'));
+        $response->assertSee('id="christmas_day_brunch"', false);
+        $response->assertSee('id="new_years_day_brunch"', false);
+        $response->assertSee('href="' . route('christmas_dinner_brunch') . '"', false);
+        $response->assertSee('href="' . route('new_year_dinner_brunch') . '"', false);
+        $response->assertSee('href="' . route('menu_festive_brunch') . '"', false);
     }
 
     public function testPastEventsAreLeftOutOfJsonLd()
