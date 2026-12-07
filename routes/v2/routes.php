@@ -20,6 +20,7 @@ Route::prefix('/become-member')->group(function () {
 // Festive landing pages (evergreen URLs)
 Route::get('/christmas-dinner-brunch', [FestiveController::class, 'christmas'])->name('christmas_dinner_brunch');
 Route::get('/new-year-dinner-brunch', [FestiveController::class, 'new_year'])->name('new_year_dinner_brunch');
+Route::get('/festivebrunch', [FestiveController::class, 'brunch'])->name('festive_brunch');
 
 Route::prefix('/events')->group(function () {
 

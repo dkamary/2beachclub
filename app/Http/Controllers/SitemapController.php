@@ -31,6 +31,7 @@ class SitemapController extends Controller
         $sitemap .= $this->addUrl(route('event', ['slug' => 'sunday-brunch']), date('Y-m-d'), 'monthly', '1.0');
         $sitemap .= $this->addUrl(route('christmas_dinner_brunch'), date('Y-m-d'), 'monthly', '1.0');
         $sitemap .= $this->addUrl(route('new_year_dinner_brunch'), date('Y-m-d'), 'monthly', '1.0');
+        $sitemap .= $this->addUrl(route('festive_brunch'), date('Y-m-d'), 'monthly', '1.0');
         $sitemap .= $this->addUrl(route('menu_download'), date('Y-m-d'), 'monthly', '1.0');
         $sitemap .= $this->addUrl(route('menu_all_day_en'), date('Y-m-d'), 'monthly', '1.0');
         $sitemap .= $this->addUrl(route('menu_all_day_fr'), date('Y-m-d'), 'monthly', '1.0');

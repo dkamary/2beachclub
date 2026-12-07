@@ -20,6 +20,11 @@ class FestiveController extends Controller
         return $this->page($request, 'new-year');
     }
 
+    public function brunch(Request $request): View
+    {
+        return $this->page($request, 'brunch');
+    }
+
     private function page(Request $request, string $slug): View
     {
         $page = config('festive.' . $slug);
@@ -35,7 +40,6 @@ class FestiveController extends Controller
 
         return view('v2/festive', [
             'page' => $page,
-            'other' => config('festive.' . $page['other']['page']),
             'schema' => $this->schema($page),
         ]);
     }
