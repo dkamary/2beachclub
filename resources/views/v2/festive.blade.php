@@ -29,26 +29,54 @@
                 @endforeach
             </section>
 
-            {{-- Details --}}
-            @foreach ($page['events'] as $event)
-                <section class="festive-event" id="{{ $event['key'] }}">
+            {{-- Details: one block split by day when the page groups its events --}}
+            @isset($page['details'])
+                @php($details = $page['details'])
+                <section class="festive-event">
                     <picture>
-                        <source media="(min-width: 768px)" srcset="{{ asset($event['image_wide']) }}">
-                        <img src="{{ asset($event['image']) }}" alt="{{ $event['alt'] }}" loading="lazy">
+                        <source media="(min-width: 768px)" srcset="{{ asset($details['image_wide']) }}">
+                        <img src="{{ asset($details['image']) }}" alt="{{ $details['alt'] }}" loading="lazy">
                     </picture>
                     <div class="festive-event__text">
-                        <h2 class="special-heading">{{ $event['name'] }}</h2>
-                        <p>{{ $event['text'] }}</p>
-                        <ul>
-                            @foreach ($event['highlights'] as $highlight)
-                                <li>{{ $highlight }}</li>
+                        <h2 class="special-heading">{{ $details['name'] }}</h2>
+                        <p>{{ $details['text'] }}</p>
+                        <div class="festive-days">
+                            @foreach ($page['events'] as $event)
+                                <div id="{{ $event['key'] }}">
+                                    <h3>{{ $event['day'] }} · {{ \Carbon\Carbon::parse($event['date'])->format('j F') }}</h3>
+                                    <ul>
+                                        @foreach ($event['highlights'] as $highlight)
+                                            <li>{{ $highlight }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
                             @endforeach
-                        </ul>
-                        <a href="{{ route($event['menu']) }}" target="_blank" rel="noopener" class="festive-link"
-                            aria-label="View the full menu: {{ $event['name'] }}">View the full menu</a>
+                        </div>
+                        <a href="{{ route($details['menu']) }}" target="_blank" rel="noopener" class="festive-link"
+                            aria-label="View the full menu: {{ $details['name'] }}">View the full menu</a>
                     </div>
                 </section>
-            @endforeach
+            @else
+                @foreach ($page['events'] as $event)
+                    <section class="festive-event" id="{{ $event['key'] }}">
+                        <picture>
+                            <source media="(min-width: 768px)" srcset="{{ asset($event['image_wide']) }}">
+                            <img src="{{ asset($event['image']) }}" alt="{{ $event['alt'] }}" loading="lazy">
+                        </picture>
+                        <div class="festive-event__text">
+                            <h2 class="special-heading">{{ $event['name'] }}</h2>
+                            <p>{{ $event['text'] }}</p>
+                            <ul>
+                                @foreach ($event['highlights'] as $highlight)
+                                    <li>{{ $highlight }}</li>
+                                @endforeach
+                            </ul>
+                            <a href="{{ route($event['menu']) }}" target="_blank" rel="noopener" class="festive-link"
+                                aria-label="View the full menu: {{ $event['name'] }}">View the full menu</a>
+                        </div>
+                    </section>
+                @endforeach
+            @endisset
 
             <p class="festive-note">Prices in Mauritian rupees, 15% VAT included. An optional 5% service charge is added to the bill.</p>
 
@@ -56,7 +84,9 @@
 
         <aside class="festive-other">
             {{ $page['other']['question'] }}<br>
-            <a href="{{ route($other['route']) }}" class="festive-link">{{ $other['link_label'] }}</a>
+            @foreach ($page['other']['links'] as $route => $label)
+                <a href="{{ route($route) }}" class="festive-link">{{ $label }}</a>
+            @endforeach
         </aside>
 
     </x-layout.v2>
@@ -94,6 +124,9 @@
         .festive-link { display: inline-block; padding: 10px 0; color: #2f7f8a; font-weight: 600; }
         .festive-page .festive-note { margin-bottom: 32px; font-size: 14px; line-height: 1.6; color: #56646c; text-align: center; }
         .festive-other { padding: 28px 16px; background: #eef5f4; text-align: center; line-height: 1.6; }
+        .festive-other .festive-link { margin: 0 14px; }
+        .festive-days { display: grid; gap: 8px 32px; margin-top: 16px; }
+        .festive-page .festive-days h3 { margin: 0; font-family: var(--font_header); font-size: 22px; font-weight: 400; line-height: 1.2; color: #2f6b52; }
 
         @media (min-width: 768px) {
             .festive-page .hero-section.hero-section-2 { height: 60vh; min-height: 380px; background-position: center {{ $page['hero_position'] }}; }
@@ -103,7 +136,9 @@
             .festive-event { margin: 72px 0; }
             .festive-event img { aspect-ratio: 2 / 1; }
             .festive-event__text { position: relative; width: 66.67%; margin: -9% 12px 0 auto; padding: 24px; }
+            .festive-days { grid-template-columns: 1fr 1fr; }
         }
+
     </style>
 @endpush
 

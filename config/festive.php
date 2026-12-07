@@ -13,6 +13,9 @@
 |
 | `color` is the accent of the matching ad, used on the date only.
 |
+| The brunches are shared: the brunch page groups those of the Christmas and
+| New Year pages, so they are set once below.
+|
 */
 
 $img = 'v2/img/festive/2beach-club-';
@@ -30,16 +33,35 @@ $brunch = [
     'alt' => 'Fresh oysters on ice overlooking a turquoise lagoon',
 ];
 
+$christmasBrunch = array_merge($brunch, [
+    'key' => 'christmas_day_brunch',
+    'date' => '2026-12-25',
+    'name' => 'Christmas Day Brunch',
+    'day' => 'Christmas Day',
+    'url' => 'https://eatapp.co/reserve/2beachclub?date=2026-12-25&event=A+Very+Coastal+Christmas+%E2%9C%A8&event_id=d18208a7-25b9-4886-a7ea-dc49bc1c74a2',
+    'text' => 'A leisurely seaside brunch with fresh seafood, seasonal favourites and sweet indulgences.',
+    'highlights' => ['Fresh oysters', 'Omelettes made to order', 'Grilled jumbo prawns', 'Christmas yule log, 25 December only'],
+]);
+
+$newYearBrunch = array_merge($brunch, [
+    'key' => 'new_years_day_brunch',
+    'date' => '2027-01-01',
+    'name' => 'New Year’s Day Brunch',
+    'day' => 'New Year’s Day',
+    'url' => 'https://eatapp.co/reserve/2beachclub?date=2027-01-01&event=The+first+brunch+of+the+year%2C+overlooking+the+lagoon.&event_id=e93edfc4-e690-42b1-ac33-41b076b5b726',
+    'text' => 'Ease into the new year with a leisurely brunch and your favourite people.',
+    'highlights' => ['Fresh oysters', 'Omelettes made to order', 'Pool and beach access', 'DJ from 12.30 pm'],
+]);
+
 return [
     'christmas' => [
         'route' => 'christmas_dinner_brunch',
         'h1' => 'Christmas Dinner & Brunch by the Sea',
-        'link_label' => 'Christmas dinner and brunch',
         'intro' => 'Christmas Eve under the candles, Christmas Day by the lagoon. Choose your table at 2Beach Club, Pereybere.',
         'hero' => $img . 'christmas-eve-beach-hero.webp',
         'hero_mobile' => $img . 'christmas-eve-beach-hero-mobile.webp',
         'hero_position' => '60%', // vertical framing on large screens
-        'other' => ['page' => 'new-year', 'question' => 'Staying for New Year?'],
+        'other' => ['question' => 'Staying for New Year?', 'links' => ['new_year_dinner_brunch' => 'New Year’s dinner and brunch']],
         'events' => [
             [
                 'key' => 'christmas_eve_dinner',
@@ -58,26 +80,18 @@ return [
                 'text' => 'An evening of festive flavours, exceptional seafood and timeless Christmas favourites, shared by the sea.',
                 'highlights' => ['Oysters and sea urchins', 'Live station: locally spiced crab', 'Roast turkey with cranberry sauce', 'Traditional Christmas yule log'],
             ],
-            array_merge($brunch, [
-                'key' => 'christmas_day_brunch',
-                'date' => '2026-12-25',
-                'name' => 'Christmas Day Brunch',
-                'url' => 'https://eatapp.co/reserve/2beachclub?date=2026-12-25&event=A+Very+Coastal+Christmas+%E2%9C%A8&event_id=d18208a7-25b9-4886-a7ea-dc49bc1c74a2',
-                'text' => 'A leisurely seaside brunch with fresh seafood, seasonal favourites and sweet indulgences.',
-                'highlights' => ['Fresh oysters', 'Omelettes made to order', 'Grilled jumbo prawns', 'Christmas yule log, 25 December only'],
-            ]),
+            $christmasBrunch,
         ],
     ],
 
     'new-year' => [
         'route' => 'new_year_dinner_brunch',
         'h1' => 'New Year’s Dinner & Brunch by the Sea',
-        'link_label' => 'New Year’s dinner and brunch',
         'intro' => 'See the year out with dinner and dancing, then start the new one with brunch overlooking the lagoon.',
         'hero' => $img . 'new-years-eve-beach-hero.webp',
         'hero_mobile' => $img . 'new-years-eve-beach-hero-mobile.webp',
         'hero_position' => '22%', // keeps the fireworks below the logo
-        'other' => ['page' => 'christmas', 'question' => 'Joining us for Christmas too?'],
+        'other' => ['question' => 'Joining us for Christmas too?', 'links' => ['christmas_dinner_brunch' => 'Christmas dinner and brunch']],
         'events' => [
             [
                 'key' => 'new_years_eve_dinner',
@@ -96,14 +110,30 @@ return [
                 'text' => 'Welcome the New Year with refined flavours, festive moments and good company by the sea.',
                 'highlights' => ['Lobster bisque', 'Live station: Creole-style giant prawns', 'Fresh oysters and sea urchins', 'DJ from 10 pm'],
             ],
-            array_merge($brunch, [
-                'key' => 'new_years_day_brunch',
-                'date' => '2027-01-01',
-                'name' => 'New Year’s Day Brunch',
-                'url' => 'https://eatapp.co/reserve/2beachclub?date=2027-01-01&event=The+first+brunch+of+the+year%2C+overlooking+the+lagoon.&event_id=e93edfc4-e690-42b1-ac33-41b076b5b726',
-                'text' => 'Ease into the new year with a leisurely brunch and your favourite people.',
-                'highlights' => ['Fresh oysters', 'Omelettes made to order', 'Pool and beach access', 'DJ from 12.30 pm'],
-            ]),
+            $newYearBrunch,
         ],
+    ],
+
+    // Both brunches on one page: one details block, split by day.
+    'brunch' => [
+        'route' => 'festive_brunch',
+        'h1' => 'Christmas & New Year’s Brunch by the Sea',
+        'intro' => 'Two festive brunches by the sea: Christmas Day and New Year’s Day. Fresh seafood and seasonal favourites at 2Beach Club, Pereybere.',
+        'hero' => 'v2/img/restaurant/2beach-club-restaurant-sea-view.webp',
+        'hero_mobile' => 'v2/img/restaurant/2beach-club-restaurant-sea-view.webp',
+        'hero_position' => '35%',
+        'other' => ['question' => 'Looking for a festive dinner?', 'links' => [
+            'christmas_dinner_brunch' => 'Christmas Eve dinner',
+            'new_year_dinner_brunch' => 'New Year’s Eve dinner',
+        ]],
+        'details' => [
+            'name' => 'The Festive Brunch',
+            'text' => 'A leisurely seaside brunch with fresh seafood, seasonal favourites and sweet indulgences, to celebrate Christmas or ease into the new year with your favourite people.',
+            'menu' => $brunch['menu'],
+            'image' => $brunch['image'],
+            'image_wide' => $brunch['image_wide'],
+            'alt' => $brunch['alt'],
+        ],
+        'events' => [$christmasBrunch, $newYearBrunch],
     ],
 ];

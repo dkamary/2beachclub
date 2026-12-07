@@ -59,6 +59,13 @@ return [
             'description' => 'New Year’s Eve dinner and New Year’s Day brunch by the sea at 2Beach Club, Pereybere, Mauritius. See the menus and prices and reserve your table.',
             'preview' => 'v2/img/festive/2beach-club-new-year-dinner-brunch-og.jpg',
         ],
+        'festive_brunch' => [
+            'title' => 'Christmas & New Year’s Brunch in Mauritius | 2Beach Club',
+            'url' => 'https://2beachclub.mu/festivebrunch',
+            'canonical' => 'https://2beachclub.mu/festivebrunch',
+            'description' => 'Christmas Day and New Year’s Day brunch by the sea at 2Beach Club, Pereybere, Mauritius. See the menu and prices and reserve your table.',
+            'preview' => 'v2/img/festive/2beach-club-festive-brunch-og.jpg',
+        ],
         'events' => [
             'title' => 'Events - 2Beach Club by 2Futures Mauritius',
             'url' => 'https://2beachclub.mu/events',
