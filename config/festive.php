@@ -136,4 +136,17 @@ return [
         ],
         'events' => [$christmasBrunch, $newYearBrunch],
     ],
+
+    // Home page section: one card per offer, so the cards leave out the
+    // brunches of the Christmas and New Year pages.
+    'home' => [
+        'image' => $img . 'festive-season.webp',
+        'image_mini' => $img . 'festive-season-1.webp',
+        'alt' => 'Beach tables dressed for the festive season at 2Beach Club',
+        'cards' => [
+            ['route' => 'christmas_dinner_brunch', 'title' => 'Christmas', 'line' => '24 Dec dinner', 'image' => $img . 'christmas-eve-beach-hero.webp', 'position' => '78% 60%'],
+            ['route' => 'new_year_dinner_brunch', 'title' => 'End of Year Dinner', 'line' => '31 Dec dinner', 'image' => $img . 'new-years-eve-beach-hero.webp', 'position' => '57% 30%'],
+            ['route' => 'festive_brunch', 'title' => 'Festive Brunch', 'line' => '25 Dec · 1 Jan, 11 am – 4 pm', 'image' => $brunch['image'], 'position' => '50% 50%'],
+        ],
+    ],
 ];
